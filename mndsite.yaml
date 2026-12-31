@@ -1,0 +1,42 @@
+# Front Range Wheel Works, built with MndSite: https://kotulc.github.io/mndsite/
+title: Front Range Wheel Works
+description: Custom mountain bike wheels, hand built in Golden, Colorado
+icon: /assets/mark.png
+icon_mono: true
+repo_url: https://github.com/kotulc/frwheelworks
+
+content: ./docs
+output: ./dist
+assets: ./site/assets
+styles: ./site/styles    # The shop's own look, over the theme
+
+# The network this site belongs to: one search, and the way home
+network: https://kotulc.github.io/
+hub: { title: Kotulc, url: "https://kotulc.github.io/" }
+
+# A small site: every page is in the list at the left, and there is no ribbon
+nav_order:
+  "": [wheels, why, about, contact, privacy, terms, posts]
+  posts: ["2023", "2022", "2020"]
+nav_closed: [posts]
+
+# The home page is the news, as it always was
+feed:
+  path: /
+  include: [posts/]
+  lead: true    # The newest post first, with its picture
+rss:
+  site_url: https://kotulc.github.io/frwheelworks/
+
+display:
+  header: [date, facets]
+
+theme:
+  default: light
+  navbar: background
+  footer: "#d3d3dc"
+  tokens:
+    all: { radius-sm: 0px, radius: 0px, radius-lg: 0px }
+    light: { accent: "#7e0086", accent-strong: "#5d0064" }
+    dark: { accent: "#d58adb", accent-strong: "#e3abe7" }
+footer: Front Range Wheel Works LLC © 2020. All Rights Reserved.

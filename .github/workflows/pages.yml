@@ -1,0 +1,12 @@
+# Builds the site with MndSite and publishes it to GitHub Pages
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    uses: kotulc/mndsite/.github/workflows/pages.yml@main
+    permissions: { contents: read, pages: write, id-token: write }
