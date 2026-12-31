@@ -14,8 +14,9 @@ styles: ./site/styles    # The shop's own look, over the theme
 network: https://kotulc.github.io/
 hub: { title: Kotulc, url: "https://kotulc.github.io/" }
 
+# A small site: every page is in the list at the left, and there is no ribbon
 nav_order:
-  "": [why, wheels, about, contact, privacy, terms, posts]
+  "": [wheels, why, about, contact, privacy, terms, posts]
   posts: ["2023", "2022", "2020"]
 nav_closed: [posts]
 
@@ -29,11 +30,6 @@ rss:
 
 display:
   header: [date, facets]
-  ribbon:
-    - { title: Home, url: /, pages: [/, posts] }
-    - { title: Wheels, url: /wheels/, pages: [wheels, why] }
-    - { title: About, url: /about/, pages: [about, privacy, terms] }
-    - { title: Contact, url: /contact/ }
 
 theme:
   default: light
