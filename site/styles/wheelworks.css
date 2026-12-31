@@ -1,0 +1,52 @@
+/* The look of Front Range Wheel Works over MndSite's theme: Roboto, purple, and a charcoal panel.
+   Colors are the theme's own tokens (mndsite.yaml), so dark, Modern and Neo work too. */
+@font-face { font-family: Roboto; src: url("./roboto.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --mnd-font: Roboto, var(--mnd-sans);
+  --shop-panel: #333;
+  --shop-on: #d6d6d6;      /* Words on the panel */
+  --shop-mark: #d58adb;    /* Its headings: the shop's purple, light enough to read there */
+}
+html:not(.dark, [data-theme="neo"], [data-theme="modern"]) { --shop-heading: #333; --shop-text: #4a4a4a; }
+
+/* The header: the wordmark drawn beside the mark. The name stays for those who hear the page */
+.site-logo { gap: .6rem; font-size: 0; }
+.site-logo .site-icon-mask { width: 2.75rem !important; height: 2.3rem !important; }
+.site-logo::after { content: ""; width: 11.6rem; height: 2.4rem; background: currentColor; -webkit-mask: url("./wordmark.png") center / contain no-repeat; mask: url("./wordmark.png") center / contain no-repeat; }
+@media (max-width: 640px) {
+  .site-logo { gap: .45rem; }
+  .site-logo .site-icon-mask { width: 2rem !important; height: 1.7rem !important; }
+  .site-logo::after { width: 6.9rem; height: 1.5rem; }
+}
+.site-ribbon .navbar-link { font-size: .9375rem; font-weight: 700; color: var(--shop-heading, var(--mnd-ink)); }
+.site-ribbon .navbar-link:is(:hover, [aria-current]) { color: var(--mnd-accent); }
+
+/* The banner's words stand where the weave is */
+.site-banner > img { height: clamp(11rem, 28.4vw, 34rem); object-position: 40% 50%; }
+.site-banner > p { padding-left: 57vw; font: 400 clamp(1.35rem, 4.4vw, 5rem)/1.12 Verdana, "DejaVu Sans", var(--mnd-sans); letter-spacing: .04em; }
+.site-banner small { margin-top: .35em; color: #d58adb; font-size: .44em; font-weight: 700; letter-spacing: 0; }
+
+/* Words */
+html article main :is(h1, h2, h3, h4)[class], .feed-lead h2 { color: var(--shop-heading, var(--mnd-ink)); font-weight: 700; letter-spacing: -.01em; }
+article main > :is(p, ul, ol), .feed-lead > p:not(.feed-lead-meta) { color: var(--shop-text, var(--mnd-ink)); font-size: 1.0625rem; font-weight: 300; }
+article main strong { font-weight: 600; }
+.feed-lead h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+
+/* The tree on a charcoal panel */
+@media (min-width: 768px) {
+  .nextra-sidebar-container { isolation: isolate; }
+  .nextra-sidebar-container.md\:nx-sticky { overflow: visible; -webkit-mask: none; mask: none; }
+  .nextra-sidebar-container.md\:nx-sticky::after { display: none; }
+  .nextra-sidebar-container::before { content: ""; position: absolute; z-index: -1; inset: 0 0 0 -1.5rem; background: var(--shop-panel); }
+  .nextra-sidebar-container:not(:has(.nextra-menu-desktop li))::before { display: none; }
+  .nextra-sidebar-container .nextra-scrollbar { padding-top: 1rem !important; }
+  .nextra-sidebar-container .nextra-menu-desktop li > :is(a, button) { color: var(--shop-on); font-weight: 400; }
+  .nextra-sidebar-container .nextra-menu-desktop li > :is(a, button):hover { background: rgb(255 255 255 / .08); color: #fff; }
+  .nextra-sidebar-container .nextra-menu-desktop li:has(> :is(a, button) + div) > :is(a, button) { color: var(--shop-mark); font-weight: 700; }
+  .nextra-sidebar-container .nextra-menu-desktop li:has(> :is(a, button) + div) > :is(a, button) > svg { color: var(--shop-on); }
+  .nextra-sidebar-container .nextra-menu-desktop li.active:not(:has(li.active)) > :is(a, button) { background: rgb(255 255 255 / .1); color: #fff; font-weight: 700; }
+  .nextra-sidebar-container .nextra-menu-desktop ul { border-color: rgb(255 255 255 / .2); }
+}
+
+.site-footer .site-footer-icon { width: 3.25rem !important; }

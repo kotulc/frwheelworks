@@ -1,36 +1,24 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Front Range Wheel Works
 
-## Getting Started
+The site of a mountain bike wheel shop in Golden, Colorado: https://kotulc.github.io/frwheelworks/
 
-First, run the development server:
+It was a WordPress site from 2020 to 2023. It is now a folder of Markdown built with
+[MndSite](https://kotulc.github.io/mndsite/), and a member of [Kotulc](https://kotulc.github.io/), which has one search over
+all its sites. [How it was converted, before and after](https://kotulc.github.io/gallery/conversions/frwheelworks/).
+
+| Path | Holds |
+|---|---|
+| `docs/` | The pages, the posts by year, and the pictures |
+| `site/` | The shop's own look: a stylesheet, its font and its marks |
+| `mndsite.yaml` | Settings |
+| `screenshots/`, `wordpress/` | The old site, and its export |
+
+## Run it
+
+With [MndSite](https://github.com/kotulc/mndsite) beside this folder:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+node ../mndsite/scripts/cli.js dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+A push to `main` publishes it.
