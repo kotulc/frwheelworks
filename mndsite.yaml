@@ -21,7 +21,7 @@ nav_order:
 nav_closed: [posts]
 
 # The home page is the news, as it always was
-feed:
+posts:
   path: /
   include: [posts/]
   lead: true    # The newest post first, with its picture
